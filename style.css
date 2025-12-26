@@ -1,0 +1,281 @@
+:root {
+    --primary-red: #D32F2F;
+    --dark-bg: #1C1C1C;
+    --accent-yellow: #FFC107;
+    --white: #FFFFFF;
+    --black: #000000;
+    --font-stack: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: var(--font-stack);
+    background-color: #f4f4f9;
+    color: #333;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-header {
+    background: var(--dark-bg);
+    color: var(--white);
+    padding: 1rem 2rem;
+    text-align: center;
+}
+.app-header span { color: var(--primary-red); }
+
+.container {
+    display: flex;
+    flex: 1;
+    height: calc(100vh - 60px);
+    overflow: hidden;
+}
+
+/* --- CONTROLS PANEL --- */
+.controls {
+    width: 350px;
+    padding: 20px;
+    background: var(--white);
+    border-right: 1px solid #ddd;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+.form-group label { font-weight: 600; font-size: 0.9rem; }
+input, select, textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: inherit;
+}
+textarea { resize: vertical; }
+
+.btn-primary {
+    background: var(--primary-red);
+    color: var(--white);
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-top: 10px;
+}
+.btn-primary:hover { background: #b71c1c; }
+.note { font-size: 0.8rem; color: #666; margin-top: 10px; }
+
+/* --- PREVIEW AREA --- */
+.preview-wrapper {
+    flex: 1;
+    background: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 20px;
+}
+
+/* This scales the huge 1080px card down to fit the screen */
+.scale-container {
+    transform-origin: center;
+    transform: scale(0.45); /* Adjust based on screen size via JS ideally, but 0.45 is safe */
+    box-shadow: 0 0 50px rgba(0,0,0,0.2);
+}
+
+/* --- THE NEWS CARD (1080x1080) --- */
+.news-card {
+    width: 1080px;
+    height: 1080px;
+    background-color: var(--dark-bg);
+    position: relative;
+    color: var(--white);
+    overflow: hidden;
+    font-family: 'Arial', sans-serif; /* Fallback safe font */
+}
+
+/* Background Image */
+.bg-image-container {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 1;
+    background: #333;
+}
+.bg-image-container img {
+    width: 100%; height: 100%; object-fit: cover;
+}
+.no-image-placeholder {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    color: #555; font-size: 3rem; font-weight: bold;
+}
+
+/* Overlay */
+.overlay-gradient {
+    position: absolute;
+    bottom: 0; left: 0; width: 100%; height: 60%;
+    background: linear-gradient(to top, rgba(0,0,0,0.95) 10%, rgba(0,0,0,0.6) 50%, transparent 100%);
+    z-index: 2;
+}
+
+/* Top Strip */
+.top-strip {
+    position: absolute;
+    top: 40px; left: 0;
+    background: var(--primary-red);
+    color: var(--white);
+    padding: 15px 40px;
+    font-size: 2rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.5);
+}
+.live-indicator {
+    background: var(--white);
+    color: var(--primary-red);
+    font-size: 1rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    animation: blink 2s infinite;
+}
+@keyframes blink { 0% {opacity: 1;} 50% {opacity: 0.5;} 100% {opacity: 1;} }
+
+/* Logo Box */
+/* Logo Box - Updated for Image */
+.logo-box {
+    position: absolute;
+    top: 40px; 
+    right: 40px;
+    width: 180px;  /* Increased width slightly for better aspect ratio */
+    height: 90px;
+    z-index: 3;
+    display: flex;
+    justify-content: flex-end; /* Aligns to right */
+    align-items: center;
+}
+
+.logo-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* Keeps logo proportions intact */
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.5)); /* Adds depth */
+}
+
+/* Main Text Content */
+.content-area {
+    position: absolute;
+    bottom: 120px; /* Space for bottom bar */
+    left: 40px;
+    right: 40px;
+    z-index: 3;
+}
+
+#previewHeadline {
+    font-size: 4.5rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+    font-weight: 700;
+}
+
+#previewDesc {
+    font-size: 2rem;
+    color: #ddd;
+    margin-bottom: 15px;
+    line-height: 1.4;
+    font-weight: 400;
+}
+
+.source-tag {
+    font-size: 1.2rem;
+    color: var(--accent-yellow);
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.hidden { display: none; }
+
+/* Bottom Bar */
+.bottom-bar {
+    position: absolute;
+    bottom: 0; left: 0; width: 100%;
+    height: 80px;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    z-index: 4;
+    border-top: 5px solid var(--primary-red);
+}
+
+.website {
+    color: var(--dark-bg);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+.cta {
+    color: #555;
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.social-icons {
+    display: flex; gap: 15px;
+}
+/* Update social icons styling */
+.social-icons {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.icon {
+    width: 40px; /* Good size for preview */
+    height: 40px;
+    object-fit: contain;
+    display: block;
+}
+/* Responsive Media Query for the Editor interface */
+@media (max-width: 900px) {
+    body {
+        height: auto; /* Allow body to grow */
+        overflow-y: auto; /* Enable scrolling on body */
+    }
+
+    .container {
+        flex-direction: column;
+        height: auto; /* Remove fixed height constraint */
+        overflow: visible; /* Let content flow naturally */
+    }
+
+    .controls {
+        width: 100%;
+        height: auto; /* Controls take natural height */
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 30px;
+    }
+
+    .preview-wrapper {
+        height: auto; /* Let wrapper grow with content */
+        padding: 40px 10px; /* Add breathing room */
+        background: #333; /* Dark background to see the card better */
+        min-height: 500px;
+    }
+
+    .scale-container {
+        transform: scale(0.32); /* Slightly smaller scale to fit mobile width */
+        margin-top: -300px; /* Negative margin to pull the scaled element up (since scaling leaves whitespace) */
+        margin-bottom: -300px; 
+    }
+}

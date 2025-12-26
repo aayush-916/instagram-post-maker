@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khabar Pinch - Post Maker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <h1>Khabar Pinch <span>Post Maker</span></h1>
+    </header>
+
+    <div class="container">
+        <div class="controls">
+            <div class="form-group">
+                <label>Post Type</label>
+                <select id="postType">
+                    <option value="BREAKING NEWS">Breaking News</option>
+                    <option value="LATEST NEWS">Latest News</option>
+                    <option value="EXCLUSIVE">Exclusive</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Upload Image</label>
+                <input type="file" id="imageInput" accept="image/png, image/jpeg">
+            </div>
+
+            <div class="form-group">
+                <label>Headline (Hindi/Eng)</label>
+                <textarea id="headlineInput" rows="3" placeholder="Enter main headline..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Description (Optional)</label>
+                <textarea id="descInput" rows="2" placeholder="Short details (max 2 lines)"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Source (Optional)</label>
+                <input type="text" id="sourceInput" placeholder="e.g. ANI, PTI">
+            </div>
+
+            <div class="actions">
+                <button id="downloadBtn" class="btn-primary">Download Post</button>
+            </div>
+            <p class="note">Note: Preview is scaled down. Download will be full HD (1080x1080).</p>
+        </div>
+
+        <div class="preview-wrapper">
+            <div class="scale-container">
+                <div id="captureArea" class="news-card">
+                    
+                    <div class="bg-image-container">
+                        <img id="previewImage" src="" alt="" style="display:none;">
+                        <div class="no-image-placeholder">Upload Image</div>
+                    </div>
+
+                    <div class="overlay-gradient"></div>
+
+                    <div class="top-strip">
+                        <span id="previewType">BREAKING NEWS</span>
+                        <div class="live-indicator">LIVE</div>
+                    </div>
+
+                    <div class="logo-box">
+                        <img src="logo.png" id="brandLogo" alt="Khabar Pinch">
+                    </div>
+
+                    <div class="content-area">
+                        <h1 id="previewHeadline">Headline Will Appear Here</h1>
+                        <p id="previewDesc" class="hidden">Description text will appear here.</p>
+                        <div id="previewSource" class="source-tag hidden">Source: </div>
+                    </div>
+
+                    <div class="bottom-bar">
+                        <div class="website">www.khabarpinch.netlify.app</div>
+                        <div class="cta">Follow Us</div>
+                        <div class="social-icons">
+                            <img id="iconYT" class="icon" crossorigin="anonymous" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/YouTube_full-color_icon_%282017%29.svg/512px-YouTube_full-color_icon_%282017%29.svg.png">
+                            
+                            <img id="iconIG" class="icon" crossorigin="anonymous" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Instagram_icon.png/600px-Instagram_icon.png">
+                            
+                            <img id="iconFB" class="icon" crossorigin="anonymous" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/2021_Facebook_icon.svg/512px-2021_Facebook_icon.svg.png">
+                            
+                            <img id="iconX" class="icon" crossorigin="anonymous" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/X_logo_2023.svg/450px-X_logo_2023.svg.png">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="renderCanvas" width="1080" height="1080" style="display:none;"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
