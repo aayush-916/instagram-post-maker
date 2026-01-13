@@ -1,281 +1,175 @@
 :root {
     --primary-red: #D32F2F;
     --dark-bg: #1C1C1C;
-    --accent-yellow: #FFC107;
     --white: #FFFFFF;
     --black: #000000;
-    --font-stack: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', sans-serif; background: #f4f4f9; height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
 
-body {
-    font-family: var(--font-stack);
-    background-color: #f4f4f9;
-    color: #333;
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-}
-
-.app-header {
-    background: var(--dark-bg);
-    color: var(--white);
-    padding: 1rem 2rem;
-    text-align: center;
-}
+/* Header */
+.app-header { background: var(--dark-bg); color: var(--white); padding: 15px; text-align: center; height: 60px; display: flex; align-items: center; justify-content: center; }
 .app-header span { color: var(--primary-red); }
 
-.container {
-    display: flex;
-    flex: 1;
-    height: calc(100vh - 60px);
-    overflow: hidden;
-}
+/* Layout */
+.container { display: flex; height: calc(100vh - 60px); }
 
-/* --- CONTROLS PANEL --- */
+/* --- CONTROLS SIDEBAR --- */
 .controls {
-    width: 350px;
-    padding: 20px;
-    background: var(--white);
+    width: 380px;
+    background: #fff;
     border-right: 1px solid #ddd;
     overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
+    padding: 20px;
+    display: flex; flex-direction: column; gap: 20px;
 }
+.control-section { background: #f9f9f9; padding: 15px; border-radius: 8px; border: 1px solid #eee; transition: 0.3s; }
+.control-section.hidden { display: none; }
+.control-section h3 { margin-bottom: 10px; font-size: 0.9rem; text-transform: uppercase; color: #555; border-bottom: 2px solid #ddd; padding-bottom: 5px; }
 
-.form-group { display: flex; flex-direction: column; gap: 5px; }
-.form-group label { font-weight: 600; font-size: 0.9rem; }
-input, select, textarea {
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    font-family: inherit;
-}
-textarea { resize: vertical; }
+/* Inputs */
+.form-group { margin-bottom: 12px; }
+.form-group label { display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 5px; }
+input[type="text"], input[type="file"], select, textarea, input[type="number"] { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+.row { display: flex; gap: 10px; align-items: center; }
+.hint { font-size: 0.75rem; color: #666; margin-top: 4px; background: #ffffd0; padding: 5px; border-radius: 4px; }
 
-.btn-primary {
-    background: var(--primary-red);
-    color: var(--white);
-    padding: 12px;
-    border: none;
-    border-radius: 5px;
-    font-weight: bold;
-    cursor: pointer;
-    font-size: 1rem;
-    margin-top: 10px;
-}
+/* Template Selector */
+.template-selector { display: flex; gap: 10px; }
+.tpl-btn { flex: 1; padding: 10px 5px; background: #eee; border: 2px solid #ccc; border-radius: 6px; cursor: pointer; text-align: center; font-size: 0.9rem; font-weight: bold; transition: 0.2s; }
+.tpl-btn small { font-weight: normal; font-size: 0.75rem; color: #666; }
+.tpl-btn:hover { background: #ddd; }
+.tpl-btn.active { border-color: var(--primary-red); background: #ffebeb; color: var(--primary-red); }
+
+/* Sliders */
+.slider-group { margin-bottom: 10px; }
+.slider-group label { font-size: 0.8rem; font-weight: 600; display: block; margin-bottom: 5px; }
+input[type="range"] { width: 48%; display: inline-block; cursor: pointer; }
+
+/* Color Pickers */
+.color-options { display: flex; gap: 10px; }
+.color-btn { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #ccc; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; }
+.color-btn.active { border-color: #007BFF; transform: scale(1.1); box-shadow: 0 0 5px rgba(0,0,0,0.3); }
+.color-btn.white { background: #fff; }
+.color-btn.black { background: #000; }
+.color-btn.yellow { background: #FFC107; }
+.color-btn.red { background: #D32F2F; }
+.color-btn.none { background: repeating-linear-gradient(45deg, #ccc, #ccc 2px, #fff 2px, #fff 4px); color: #f00; font-weight: bold;}
+
+.btn-primary { width: 100%; padding: 15px; background: var(--primary-red); color: white; border: none; font-size: 1.1rem; font-weight: bold; border-radius: 6px; cursor: pointer; margin-top: 10px; }
 .btn-primary:hover { background: #b71c1c; }
-.note { font-size: 0.8rem; color: #666; margin-top: 10px; }
 
 /* --- PREVIEW AREA --- */
-.preview-wrapper {
-    flex: 1;
-    background: #e0e0e0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    padding: 20px;
-}
+.preview-wrapper { flex: 1; background: #333; display: flex; justify-content: center; align-items: center; overflow: hidden; padding: 20px; position: relative; }
+.scale-container { transform: scale(0.45); box-shadow: 0 0 50px rgba(0,0,0,0.5); transform-origin: center; transition: transform 0.3s; }
 
-/* This scales the huge 1080px card down to fit the screen */
-.scale-container {
-    transform-origin: center;
-    transform: scale(0.45); /* Adjust based on screen size via JS ideally, but 0.45 is safe */
-    box-shadow: 0 0 50px rgba(0,0,0,0.2);
-}
-
-/* --- THE NEWS CARD (1080x1080) --- */
+/* --- THE CARD (1080x1080) --- */
 .news-card {
-    width: 1080px;
-    height: 1080px;
-    background-color: var(--dark-bg);
-    position: relative;
-    color: var(--white);
-    overflow: hidden;
-    font-family: 'Arial', sans-serif; /* Fallback safe font */
+    width: 1080px; height: 1080px;
+    background: #000; position: relative; overflow: hidden;
+    font-family: 'Arial', sans-serif;
+    color: white;
 }
 
-/* Background Image */
-.bg-image-container {
-    position: absolute;
-    top: 0; left: 0; width: 100%; height: 100%;
-    z-index: 1;
-    background: #333;
-}
-.bg-image-container img {
-    width: 100%; height: 100%; object-fit: cover;
-}
-.no-image-placeholder {
-    width: 100%; height: 100%;
-    display: flex; align-items: center; justify-content: center;
-    color: #555; font-size: 3rem; font-weight: bold;
-}
+/* 1. Background Image */
+.bg-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+.bg-layer img { width: 100%; height: 100%; object-fit: cover; }
+.no-image-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: #555; background: #222; }
 
-/* Overlay */
-.overlay-gradient {
-    position: absolute;
-    bottom: 0; left: 0; width: 100%; height: 60%;
-    background: linear-gradient(to top, rgba(0,0,0,0.95) 10%, rgba(0,0,0,0.6) 50%, transparent 100%);
-    z-index: 2;
-}
+/* 2. Overlay */
+.overlay-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+
+/* 3. UI Layer */
+.ui-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 3; }
 
 /* Top Strip */
 .top-strip {
-    position: absolute;
-    top: 40px; left: 0;
-    background: var(--primary-red);
-    color: var(--white);
-    padding: 15px 40px;
-    font-size: 2rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    z-index: 3;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    box-shadow: 5px 5px 15px rgba(0,0,0,0.5);
-}
-.live-indicator {
-    background: var(--white);
-    color: var(--primary-red);
-    font-size: 1rem;
-    padding: 2px 8px;
-    border-radius: 4px;
-    animation: blink 2s infinite;
-}
-@keyframes blink { 0% {opacity: 1;} 50% {opacity: 0.5;} 100% {opacity: 1;} }
-
-/* Logo Box */
-/* Logo Box - Updated for Image */
-.logo-box {
-    position: absolute;
-    top: 40px; 
-    right: 40px;
-    width: 180px;  /* Increased width slightly for better aspect ratio */
-    height: 90px;
-    z-index: 3;
-    display: flex;
-    justify-content: flex-end; /* Aligns to right */
-    align-items: center;
+    position: absolute; top: 40px; left: 0;
+    background: var(--primary-red); color: #fff;
+    padding: 15px 40px; font-size: 2rem; font-weight: 800; text-transform: uppercase;
+    display: inline-block; transition: all 0.2s;
 }
 
-.logo-box img {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain; /* Keeps logo proportions intact */
-    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.5)); /* Adds depth */
-}
+/* Logo */
+.logo-box { position: absolute; top: 40px; right: 40px; width: 180px; height: 90px; display: flex; justify-content: flex-end; align-items: center; }
+.logo-box img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.5)); }
 
-/* Main Text Content */
-.content-area {
-    position: absolute;
-    bottom: 120px; /* Space for bottom bar */
-    left: 40px;
-    right: 40px;
-    z-index: 3;
-}
-
-#previewHeadline {
-    font-size: 4.5rem;
-    line-height: 1.2;
-    margin-bottom: 20px;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
-    font-weight: 700;
-}
-
-#previewDesc {
-    font-size: 2rem;
-    color: #ddd;
-    margin-bottom: 15px;
-    line-height: 1.4;
-    font-weight: 400;
-}
-
-.source-tag {
-    font-size: 1.2rem;
-    color: var(--accent-yellow);
-    font-weight: 600;
-    text-transform: uppercase;
-}
-
-.hidden { display: none; }
-
-/* Bottom Bar */
+/* Footer */
 .bottom-bar {
-    position: absolute;
-    bottom: 0; left: 0; width: 100%;
-    height: 80px;
-    background: var(--white);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 40px;
-    z-index: 4;
-    border-top: 5px solid var(--primary-red);
+    position: absolute; bottom: 0; left: 0; width: 100%; height: 80px;
+    background: #fff; border-top: 5px solid var(--primary-red);
+    display: flex; align-items: center; padding: 0 40px; justify-content: space-between;
+}
+.website { color: #000; font-size: 1.5rem; font-weight: 700; }
+.cta-text { color: #555; font-size: 1.5rem; font-weight: 600; position: absolute; left: 50%; transform: translateX(-50%); }
+.social-icons { display: flex; gap: 20px; align-items: center; }
+.icon { width: 40px; height: 40px; object-fit: contain; }
+
+/* --- CONTENT TEXT --- */
+.text-content { position: absolute; width: 90%; transition: all 0.2s; }
+.hidden { display: none !important; }
+
+/* === DESIGN 1: CLASSIC (LOCKED) === */
+.design-1 .overlay-layer { background: linear-gradient(to top, rgba(0,0,0,0.95) 15%, transparent 60%); }
+.design-1 .text-content { bottom: 130px; left: 40px; text-align: left; }
+.design-1 #previewHeadline { font-size: 4.5rem; text-shadow: 2px 2px 5px rgba(0,0,0,0.8); color: #fff; background: transparent; }
+.design-1 #previewDesc { font-size: 2rem; color: #ddd; margin-bottom: 15px; display: block; }
+.design-1 .source-tag { font-size: 1.5rem; color: #FFC107; font-weight: 600; text-transform: uppercase; margin-top: 5px;}
+.design-1 .top-strip { top: 40px !important; left: 0 !important; }
+.design-1 .bg-layer img { transform: none !important; }
+
+/* === DESIGN 2: CUSTOM BOXED === */
+.design-2 .overlay-layer { background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 40%); }
+.design-2 .bg-layer img { transform: translate(var(--img-x, 0px), var(--img-y, 0px)) scale(1.05); }
+.design-2 .top-strip { transform: translate(var(--strip-x, 0px), var(--strip-y, 0px)); }
+.design-2 .text-content { 
+    bottom: 130px; left: 40px; width: 1000px; 
+    transform: translate(var(--text-x, 0px), var(--text-y, 0px));
+}
+.design-2 #previewHeadline { 
+    font-family: var(--font-fam, 'Arial');
+    font-size: var(--font-sz, 4.5rem);
+    color: var(--text-color, #fff);
+    background: var(--text-bg, #000); 
+    display: inline;
+    
+    /* PADDING: Controlled by slider */
+    padding: var(--bg-pad, 10px) 15px; 
+    
+    /* BOX SHADOW: Matches background color to fill gaps on sides */
+    box-shadow: 10px 0 0 var(--text-bg, #000), -10px 0 0 var(--text-bg, #000);
+    
+    box-decoration-break: clone; -webkit-box-decoration-break: clone;
+    
+    /* LINE HEIGHT: Now calculated precisely in JS */
+    line-height: var(--line-height, 1.4);
+    
+    white-space: pre-wrap;
 }
 
-.website {
-    color: var(--dark-bg);
-    font-size: 1.5rem;
-    font-weight: 700;
-}
-.cta {
-    color: #555;
-    font-size: 1.5rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-.social-icons {
-    display: flex; gap: 15px;
-}
-/* Update social icons styling */
-.social-icons {
-    display: flex;
-    gap: 15px;
-    align-items: center;
-}
+/* Hide elements not needed for D2 */
+.design-2 #previewDesc { display: none; }
+.design-2 .source-tag { display: none; }
 
-.icon {
-    width: 40px; /* Good size for preview */
-    height: 40px;
-    object-fit: contain;
-    display: block;
-}
-/* Responsive Media Query for the Editor interface */
+/* Responsive */
 @media (max-width: 900px) {
-    body {
-        height: auto; /* Allow body to grow */
-        overflow-y: auto; /* Enable scrolling on body */
-    }
+    body { height: auto; overflow-y: auto; }
+    .container { flex-direction: column; height: auto; }
+    .controls { width: 100%; border-right: none; }
+    .preview-wrapper { min-height: 500px; }
+    .scale-container { transform: scale(0.32); margin-top: -300px; margin-bottom: -300px;}
+}
 
-    .container {
-        flex-direction: column;
-        height: auto; /* Remove fixed height constraint */
-        overflow: visible; /* Let content flow naturally */
-    }
+/* --- Add this to style.css --- */
 
-    .controls {
-        width: 100%;
-        height: auto; /* Controls take natural height */
-        border-right: none;
-        border-bottom: 1px solid #ddd;
-        padding-bottom: 30px;
-    }
+/* Highlight Class for Real-time Preview */
+.hl-text {
+    color: var(--hl-color, #FFC107) !important;
+    display: inline-block;
+}
 
-    .preview-wrapper {
-        height: auto; /* Let wrapper grow with content */
-        padding: 40px 10px; /* Add breathing room */
-        background: #333; /* Dark background to see the card better */
-        min-height: 500px;
-    }
-
-    .scale-container {
-        transform: scale(0.32); /* Slightly smaller scale to fit mobile width */
-        margin-top: -300px; /* Negative margin to pull the scaled element up (since scaling leaves whitespace) */
-        margin-bottom: -300px; 
-    }
+/* Ensure Design 2 Preview handles rich HTML correctly */
+.design-2 #previewHeadline {
+    white-space: pre-wrap; /* Preserves spaces */
 }
